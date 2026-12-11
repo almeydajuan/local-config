@@ -29,6 +29,7 @@ brew "virtualenv"
 cask "gcloud-cli"
 brew "helm"
 brew "fnm"
+brew "gh"
 
 cask "jetbrains-toolbox"
 
