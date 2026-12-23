@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "datadog": {
+      "url": "https://mcp.datadoghq.eu/v1/mcp"
+    }
+  }
+}
