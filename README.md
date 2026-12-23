@@ -39,11 +39,12 @@ plugins=(
 
 ```mermaid
 flowchart TD
-    A(["Linear ticket or description"]) --> B["/gather-specs<br>explore, ask questions, save plan"]
-    B -->|open questions| B
-    B -->|plan approved| C["/work<br>implement in a new thread"]
-    C -->|review each phase| C
-    C -->|all phases reviewed| D{"How does this repo ship?"}
+    A(["Linear ticket or description"]) --> B{"Fits in one session?"}
+    B -->|yes| Q["/quick<br>plan, approve, implement here"]
+    B -->|no| W["/work<br>plan, approve, delegate and review each phase"]
+    Q -->|more than one phase| W
+    Q -->|you review the diff| D{"How does this repo ship?"}
+    W -->|all phases pass review| D
     D -->|trunk-based development| E["/cp<br>commit and push to trunk"]
     D -->|pull requests| F["/pr<br>branch, commit, push, draft PR"]
     E --> G(["On trunk"])
@@ -52,8 +53,9 @@ flowchart TD
 
 | Command | What it does |
 |---|---|
-| `/gather-specs` | Clarify a ticket or description and save a plan |
-| `/work` | Implement a saved plan in a new T3 Code thread |
+| `/quick` | Simple task: plan it, then implement it in the same session once you approve |
+| `/work` | Complex task: plan it in phases, have child agents implement and review each one, then ship with `/cp` or `/pr` |
+| `/gather-specs` | Only plan: clarify a ticket or description and save a plan for `/quick` or `/work` |
 | `/cp` | Commit and push on the current branch (trunk-based development) |
 | `/pr` | Branch, commit, push and open a draft PR |
 | `/skill:commit` | Commit with a one-line message, without pushing |
@@ -64,7 +66,7 @@ flowchart TD
 2. Clone this repo into `~/local-config`
 3. Run `$ ~/local-config/scripts/link-pi.sh`. Anything already in place is moved to `<name>.backup-<timestamp>`, and it is safe to run again
 4. Start `pi` and log in with `/login`, then log in to the MCP servers with `/mcp`
-5. `/work` also needs T3 Code. Without it, it only gives you a message to paste into a new thread
+5. `/work` also needs T3 Code to start child agents. Without it, it offers to run the phases in the same session
 
 ### Update
 
