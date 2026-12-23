@@ -35,4 +35,4 @@ Write `.claude/plans/<ticket-id or short-slug>.md` in the repo root:
 Be concise. If the file exists, read it and resume or update it.
 
 ## 5. Stop
-Show the file path and a summary of at most 200 words. Suggest `/work <plan file>` to implement. Wait.
+Show the file path and a summary of at most 200 words. To implement, suggest `/quick <plan file>` for a single phase or `/work <plan file>` for several. Wait.
