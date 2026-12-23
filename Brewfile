@@ -30,6 +30,7 @@ cask "gcloud-cli"
 brew "helm"
 brew "fnm"
 brew "gh"
+cask "t3-code"
 
 cask "jetbrains-toolbox"
 
