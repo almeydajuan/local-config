@@ -37,11 +37,24 @@ plugins=(
 
 `pi/` holds my pi skills, prompts and MCP servers. `scripts/link-pi.sh` symlinks them into `~/.pi/agent`, so editing them in either place changes the files in this repo.
 
+```mermaid
+flowchart TD
+    A(["Linear ticket or description"]) --> B["/gather-specs<br>explore, ask questions, save plan"]
+    B -->|open questions| B
+    B -->|plan approved| C["/work<br>implement in a new thread"]
+    C -->|review each phase| C
+    C -->|all phases reviewed| D{"How does this repo ship?"}
+    D -->|trunk-based development| E["/cp<br>commit and push to trunk"]
+    D -->|pull requests| F["/pr<br>branch, commit, push, draft PR"]
+    E --> G(["On trunk"])
+    F -->|review and merge| G
+```
+
 | Command | What it does |
 |---|---|
 | `/gather-specs` | Clarify a ticket or description and save a plan |
 | `/work` | Implement a saved plan in a new T3 Code thread |
-| `/cp` | Commit and push on the current branch |
+| `/cp` | Commit and push on the current branch (trunk-based development) |
 | `/pr` | Branch, commit, push and open a draft PR |
 | `/skill:commit` | Commit with a one-line message, without pushing |
 
