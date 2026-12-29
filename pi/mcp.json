@@ -5,6 +5,16 @@
     },
     "datadog": {
       "url": "https://mcp.datadoghq.eu/v1/mcp"
+    },
+    "postgres": {
+      "command": "uvx",
+      "args": [
+        "postgres-mcp",
+        "--access-mode=restricted"
+      ],
+      "env": {
+        "DATABASE_URI": "postgresql://whitelabel_analytics@main.c78o2ig8c45l.eu-central-1.rds.amazonaws.com:5432/cardino-applications?sslmode=require"
+      }
     }
   }
 }
