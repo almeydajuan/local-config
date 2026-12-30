@@ -65,8 +65,9 @@ flowchart TD
 1. Install pi: `$ curl -fsSL https://pi.dev/install.sh | sh`
 2. Clone this repo into `~/local-config`
 3. Run `$ ~/local-config/scripts/link-pi.sh`. Anything already in place is moved to `<name>.backup-<timestamp>`, and it is safe to run again
-4. Start `pi` and log in with `/login`, then log in to the MCP servers with `/mcp`
-5. `/work` also needs T3 Code to start child agents. Without it, it offers to run the phases in the same session
+4. Install the plugin that lets the agent ask you questions with options: `$ pi install npm:@juicesharp/rpiv-ask-user-question`
+5. Start `pi` and log in with `/login`, then log in to the MCP servers with `/mcp`
+6. `/work` also needs T3 Code to start child agents. Without it, it offers to run the phases in the same session
 
 ### Update
 

@@ -17,7 +17,7 @@ Before asking anything, read relevant code, AGENTS.md/CLAUDE.md, recent related 
 
 ## 3. Grill
 - Ask only questions whose answers change the implementation.
-- Batches of up to 4, numbered, each with a recommended answer and one-line reason. "ok" accepts all recommendations.
+- Ask with the `ask_user_question` tool, not as chat text: up to 4 questions per call, 2-4 options each, recommended option first and marked "(Recommended)" with a one-line reason. Single-select only. Don't add an "Other" option; the tool provides it. If the tool is unavailable, ask in text: batches of up to 4, numbered, each with a recommended answer and one-line reason; "ok" accepts all recommendations.
 - Order by dependency: scope, behavior, edge cases, data/API contracts, tests, rollout. Don't ask what depends on an unanswered question.
 - Continue until no open decision remains or the user says "enough". If nothing is ambiguous, say so and skip.
 
