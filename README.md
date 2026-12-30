@@ -40,8 +40,8 @@ plugins=(
 ```mermaid
 flowchart TD
     A(["Linear ticket or description"]) --> B{"Fits in one session?"}
-    B -->|yes| Q["/quick<br>plan, approve, implement here"]
-    B -->|no| W["/work<br>plan, approve, delegate and review each phase"]
+    B -->|yes| Q["/quick<br>plan, approve, implement and prove here"]
+    B -->|no| W["/work<br>plan, approve, delegate each phase, review by running it"]
     Q -->|more than one phase| W
     Q -->|you review the diff| D{"How does this repo ship?"}
     W -->|all phases pass review| D
@@ -59,6 +59,18 @@ flowchart TD
 | `/cp` | Commit and push on the current branch (trunk-based development) |
 | `/pr` | Branch, commit, push and open a draft PR |
 | `/skill:commit` | Commit with a one-line message, without pushing |
+
+### What happens in each step
+
+| Step | What the agent does |
+|---|---|
+| Plan | Reads the code and its history, runs throwaway experiments to answer what it can, then asks the rest. The plan names the data shape, a proof that the change works for real and, for bugs, how to reproduce them |
+| Implement | Reproduces bugs before fixing them, makes the smallest change that works and runs the tests and the proof |
+| Review (`/work`) | Tries to break each phase. Every finding comes with a run that shows it, and unproven concerns are listed separately |
+| When stuck | After two failed fixes, tests the assumption they shared |
+| Ship | States how the work was verified and what was not |
+
+The shared rules for `/quick` and `/work` are in `pi/skills/engineering/`, adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 ### Set up a new computer
 

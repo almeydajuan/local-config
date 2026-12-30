@@ -29,5 +29,8 @@ Follow the repo's documented conventions (AGENTS.md, CLAUDE.md, contributing doc
 - Commit: Conventional Commits `type(scope): summary`, scope optional. One line only: no body, no Co-Authored-By, no attribution.
 - PR title: Conventional Commits subject for the whole PR, tracker id after the colon: `type(scope): [ABC-123] summary`; no issue: `type(scope): summary`.
 
+## Proof
+State how the work was verified (command or action, and result) in the PR body, or in the report when there is no PR. Say what is unverified. Never claim a check that didn't run.
+
 ## Tracker
 Linear, ids like ABC-123. PR bodies close issues with `Closes ABC-123`.

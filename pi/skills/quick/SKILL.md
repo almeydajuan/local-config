@@ -17,9 +17,10 @@ Plan and implement a small task in this session. Never commit, push, or open a P
 - Otherwise show the plan path and a summary of at most 200 words, then end the turn. Edit no code until the user approves.
 
 ## 3. Implement
+- Read ~/.pi/agent/skills/engineering/SKILL.md and follow it.
 - Follow the plan. Tick each checkbox when it is done.
-- Run the plan's tests and fix what fails.
+- Run the plan's tests and proof, and fix what fails.
 - If the plan turns out wrong or a decision is missing, ask, update the plan, then continue.
 
 ## 4. Report
-Give a summary of the changes, test results, and anything unverified. Suggest `/cp` (trunk-based) or `/pr`. Stop.
+Give a summary of the changes, test results, the proof (command and result), and anything unverified. Suggest `/cp` (trunk-based) or `/pr`. Stop.
